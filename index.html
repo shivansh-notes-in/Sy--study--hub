@@ -58,6 +58,18 @@
       font-size: 1rem;
       text-decoration: none;
     }
+    .btn-ghost {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -75,7 +87,29 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Google Drive style list for Notes */
+    .chip-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chip-btn {
+      background: var(--item-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--accent);
+      color: #061220;
+      border-color: var(--accent);
+    }
+
+    /* Notes */
     .file-list { display: grid; gap: 10px; }
     .file-item {
       display: flex;
@@ -101,12 +135,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: 0.5px;
     }
     .file-info strong { display: block; font-size: 1rem; margin-bottom: 2px; word-break: break-word; }
     .file-info span { color: var(--muted); font-size: 0.85rem; }
 
-    /* YouTube style list for Videos */
+    /* Videos */
     .video-list { display: grid; gap: 12px; }
     .video-item {
       display: flex;
@@ -119,7 +152,6 @@
       color: var(--text);
       align-items: flex-start;
     }
-    .video-item:active { border-color: var(--accent); }
     .thumb {
       position: relative;
       flex-shrink: 0;
@@ -141,25 +173,20 @@
       padding: 1px 5px;
       border-radius: 4px;
     }
-    .video-info strong {
-      display: block;
-      font-size: 0.96rem;
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
+    .video-info strong { display: block; font-size: 0.96rem; line-height: 1.3; margin-bottom: 4px; }
     .video-info span { color: var(--muted); font-size: 0.82rem; }
 
-    /* Card list for Alerts */
-    .alert-list { display: grid; gap: 10px; }
-    .alert-item {
+    /* Alerts & Guidance */
+    .list-stack { display: grid; gap: 10px; }
+    .item-box {
       background: var(--item-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
     }
-    .alert-item strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 1rem; }
-    .alert-item span { color: var(--muted); font-size: 0.92rem; display: block; }
-    .alert-link {
+    .item-box strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 1rem; }
+    .item-box span { color: var(--muted); font-size: 0.92rem; display: block; }
+    .item-link {
       display: inline-block;
       margin-top: 8px;
       color: var(--accent);
@@ -167,7 +194,35 @@
       font-weight: 600;
       text-decoration: none;
     }
+    .mini-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Feedback form */
+    .form-grid { display: grid; gap: 10px; margin-bottom: 14px; }
+    input, textarea {
+      width: 100%;
+      background: var(--item-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
     .status-msg { color: var(--muted); font-size: 0.92rem; padding: 8px 2px; }
+    .disclaimer { font-size: 0.8rem; color: var(--muted); opacity: 0.85; margin-top: 10px; }
     footer {
       text-align: center;
       color: var(--muted);
@@ -177,83 +232,131 @@
       border-top: 1px solid var(--border);
     }
     footer strong { color: var(--text); }
-    .disclaimer {
-      font-size: 0.8rem;
-      color: var(--muted);
-      opacity: 0.85;
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- HOME PAGE -->
+    <!-- HOME -->
     <section id="home-view" class="view active">
       <header>
         <h1>UP Board & Hindi Medium Hub</h1>
-        <p>Class 10 & 12 ke short notes, Hindi video links, aur entrance exam alerts — ek jagah.</p>
+        <p>Class 10 & 12 ke short notes, Hindi video links, exam alerts, roadmap aur feedback — ek jagah.</p>
         <span class="author-badge">By Shivansh Yadav</span>
       </header>
 
       <article class="card">
         <span class="tag">// CLASS 10 & 12</span>
         <h2>Written + Short Notes</h2>
-        <p>Chapter-wise formulas, diagrams, aur last-minute revision sheets.</p>
+        <p>Uploaded PDFs aur subject folders (Hindi, English, Maths, Physics, Chemistry, Biology).</p>
         <button class="btn" type="button" onclick="openView('notes-view')">Notes Dekhein</button>
       </article>
 
       <article class="card">
         <span class="tag">// VIDEO GUIDES</span>
         <h2>Hindi Concept Videos</h2>
-        <p>Tough topics ke liye trusted Hindi lectures aur one-shot revision playlists.</p>
+        <p>Subject-wise Hindi lectures aur one-shot revision links.</p>
         <button class="btn" type="button" onclick="openView('videos-view')">Videos Kholein</button>
       </article>
 
       <article class="card">
         <span class="tag">// EXAMS & COUNSELING</span>
-        <h2>Entrance Notifications</h2>
-        <p>JEE, CUET, NEET, Polytechnic aur govt job updates ek jagah.</p>
+        <h2>Entrance & Govt Alerts</h2>
+        <p>JEE, CUET, NEET, Polytechnic aur govt job official links.</p>
         <button class="btn" type="button" onclick="openView('alerts-view')">Alerts Check Karein</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">// ROADMAP & PREP</span>
+        <h2>Study Roadmap & Guidance</h2>
+        <p>Chapter-wise roadmap, important questions, aur 12th ke baad kya karein.</p>
+        <button class="btn" type="button" onclick="openView('guidance-view')">Roadmap Kholein</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">// COMMUNITY</span>
+        <h2>Suggestions & Feedback</h2>
+        <p>Students ke comments, doubts, aur naye topics ke suggestions.</p>
+        <button class="btn" type="button" onclick="openView('feedback-view')">Feedback Dein</button>
       </article>
     </section>
 
-    <!-- NOTES PAGE (Auto-loads all PDFs from GitHub repo) -->
+    <!-- 1. NOTES -->
     <section id="notes-view" class="view">
       <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
       <div class="card">
         <span class="tag">// CLASS 10 & 12</span>
         <h2>Written + Short Notes</h2>
-        <p>Jo PDF dekhni ho us par tap karein. Nayi PDF upload karte hi yahan apne aap aa jayegi.</p>
+        <p>Pehle uploaded saari PDFs yahan hain; subject folders bhi automatic banenge.</p>
+        <div id="note-subjects" class="chip-bar"></div>
         <div id="notes-list" class="file-list">
           <div class="status-msg">PDFs load ho rahi hain...</div>
         </div>
       </div>
     </section>
 
-    <!-- VIDEOS PAGE (Auto-loads from videos.json) -->
+    <!-- 2. VIDEOS -->
     <section id="videos-view" class="view">
       <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
       <div class="card">
         <span class="tag">// VIDEO GUIDES</span>
         <h2>Hindi Concept Videos</h2>
-        <p>Kisi bhi video par tap karke dekhein.</p>
+        <p>Subject chunein aur kisi bhi video par tap karke dekhein.</p>
+        <div id="video-subjects" class="chip-bar"></div>
         <div id="videos-list" class="video-list">
           <div class="status-msg">Videos load ho rahi hain...</div>
         </div>
       </div>
     </section>
 
-    <!-- ALERTS PAGE (Auto-loads from alerts.json) -->
+    <!-- 3. ALERTS -->
     <section id="alerts-view" class="view">
       <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
       <div class="card">
         <span class="tag">// EXAMS & COUNSELING</span>
-        <h2>Entrance Notifications</h2>
-        <p>JEE, CUET, NEET, Polytechnic aur govt job updates.</p>
-        <div id="alerts-list" class="alert-list">
+        <h2>Entrance & Govt Alerts</h2>
+        <p>Official notifications aur links.</p>
+        <div id="alerts-list" class="list-stack">
           <div class="status-msg">Alerts load ho rahe hain...</div>
         </div>
         <p class="disclaimer">Sirf jaankari ke liye — final date aur form official website par zaroor check karein.</p>
+      </div>
+    </section>
+
+    <!-- 4. ROADMAP & GUIDANCE -->
+    <section id="guidance-view" class="view">
+      <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
+      <div class="card">
+        <span class="tag">// ROADMAP & PREP</span>
+        <h2>Study Roadmap & Guidance</h2>
+        <p>Chapter-wise roadmap, imp questions, aur 12th ke baad ke options.</p>
+        <div id="guidance-tabs" class="chip-bar"></div>
+        <div id="guidance-list" class="list-stack">
+          <div class="status-msg">Guidance load ho rahi hain...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEEDBACK & COMMENTS -->
+    <section id="feedback-view" class="view">
+      <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
+      <div class="card">
+        <span class="tag">// COMMUNITY</span>
+        <h2>Suggestions & Feedback</h2>
+        <p>Apna naam, suggestion ya doubt likhein. Is browser mein turant dikhega; sabko dikhane ke liye GitHub Issue link bhi use kar sakte hain.</p>
+        <form id="feedback-form" class="form-grid">
+          <input id="fb-name" type="text" placeholder="Tumhara naam (optional)" maxlength="50" />
+          <textarea id="fb-msg" placeholder="Suggestion, comment ya doubt likhein..." required maxlength="500"></textarea>
+          <div class="row-actions">
+            <button class="btn" type="submit">Comment Post Karein</button>
+            <a
+              class="btn-ghost"
+              href="https://github.com/shivansh-notes-in/Sy--study--hub/issues/new"
+              target="_blank"
+              rel="noopener"
+            >GitHub Par Bhejein →</a>
+          </div>
+        </form>
+        <div id="feedback-list" class="list-stack"></div>
       </div>
     </section>
 
@@ -267,6 +370,8 @@
     const GITHUB_REPO = "Sy--study--hub";
     const BRANCH = "main";
 
+    const SUBJECT_FOLDERS = ["All", "Hindi", "English", "Maths", "Physics", "Chemistry", "Biology", "General"];
+
     const FALLBACK_PDFS = [
       "102-General-Hindi-Class-12.pdf",
       "117-English-Class-12.pdf",
@@ -276,19 +381,55 @@
       "153-Biology-Class-12.pdf"
     ];
 
+    let ALL_PDFS = [];
+    let ACTIVE_NOTE_SUB = "All";
+
+    function detectSubject(filename) {
+      const f = filename.toLowerCase();
+      if (f.includes("hindi")) return "Hindi";
+      if (f.includes("english")) return "English";
+      if (f.includes("math")) return "Maths";
+      if (f.includes("physics")) return "Physics";
+      if (f.includes("chem")) return "Chemistry";
+      if (f.includes("bio")) return "Biology";
+      return "General";
+    }
+
     function formatPdfTitle(filename) {
       return filename.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
     }
 
-    function renderPdfItems(files) {
+    function renderNoteChips() {
+      const bar = document.getElementById("note-subjects");
+      bar.innerHTML = "";
+      SUBJECT_FOLDERS.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (sub === ACTIVE_NOTE_SUB ? " active" : "");
+        btn.textContent = sub === "All" ? "All PDFs" : sub;
+        btn.onclick = () => {
+          ACTIVE_NOTE_SUB = sub;
+          renderNoteChips();
+          renderPdfItems();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderPdfItems() {
       const notesBox = document.getElementById("notes-list");
+      const files = ACTIVE_NOTE_SUB === "All"
+        ? ALL_PDFS
+        : ALL_PDFS.filter(f => detectSubject(f) === ACTIVE_NOTE_SUB);
+
       notesBox.innerHTML = "";
       if (!files.length) {
-        notesBox.innerHTML = `<div class="status-msg">Abhi koi PDF upload nahi hai.</div>`;
+        notesBox.innerHTML = `<div class="status-msg">Is subject mein abhi koi PDF nahi hai.</div>`;
         return;
       }
-      files.sort((a, b) => a.localeCompare(b));
-      files.forEach(file => {
+
+      files.slice().sort((a, b) => a.localeCompare(b)).forEach(file => {
+        const sub = detectSubject(file);
         const a = document.createElement("a");
         a.className = "file-item";
         a.href = encodeURIComponent(file);
@@ -298,7 +439,7 @@
           <div class="pdf-badge">PDF</div>
           <div class="file-info">
             <strong>${formatPdfTitle(file)}</strong>
-            <span>PDF Document • UP Board</span>
+            <span>${sub} • UP Board</span>
           </div>
         `;
         notesBox.appendChild(a);
@@ -311,55 +452,94 @@
         const res = await fetch(apiUrl);
         if (!res.ok) throw new Error("API limit");
         const data = await res.json();
-        const pdfFiles = data
+        ALL_PDFS = data
           .filter(item => item.type === "file" && item.name.toLowerCase().endsWith(".pdf"))
           .map(item => item.name);
-        renderPdfItems(pdfFiles);
       } catch (err) {
-        renderPdfItems(FALLBACK_PDFS);
+        ALL_PDFS = FALLBACK_PDFS;
       }
+      renderNoteChips();
+      renderPdfItems();
     }
 
-    // YouTube URL se automatic Video ID nikalna (taaki thumbnail apne aap ban jaye)
+    let ALL_VIDEOS = [];
+    let ACTIVE_VIDEO_SUB = "All";
+
     function getYoutubeId(url) {
       if (!url) return "";
-      const match = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : "";
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function renderVideoChips() {
+      const bar = document.getElementById("video-subjects");
+      const extra = ALL_VIDEOS.map(v => (v.subject || "General").trim());
+      const subs = ["All", ...new Set([...SUBJECT_FOLDERS.slice(1), ...extra])];
+      bar.innerHTML = "";
+      subs.forEach(sub => {
+        const count = sub === "All" ? ALL_VIDEOS.length : ALL_VIDEOS.filter(v => (v.subject || "General").trim() === sub).length;
+        if (sub !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (sub === ACTIVE_VIDEO_SUB ? " active" : "");
+        btn.textContent = sub;
+        btn.onclick = () => {
+          ACTIVE_VIDEO_SUB = sub;
+          renderVideoChips();
+          renderVideosList();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderVideosList() {
+      const box = document.getElementById("videos-list");
+      const list = ACTIVE_VIDEO_SUB === "All"
+        ? ALL_VIDEOS
+        : ALL_VIDEOS.filter(v => (v.subject || "General").trim() === ACTIVE_VIDEO_SUB);
+
+      box.innerHTML = "";
+      if (!list.length) {
+        box.innerHTML = `<div class="status-msg">Is subject mein abhi koi video nahi hai.</div>`;
+        return;
+      }
+
+      list.forEach(v => {
+        const id = getYoutubeId(v.url);
+        const thumb = v.thumb || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
+        const a = document.createElement("a");
+        a.className = "video-item";
+        a.href = v.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `
+          <div class="thumb">
+            ${thumb ? `<img src="${thumb}" alt="${v.title}" onerror="this.style.display='none'" />` : ""}
+            ${v.duration ? `<span class="duration">${v.duration}</span>` : ""}
+          </div>
+          <div class="video-info">
+            <strong>${v.title}</strong>
+            <span>${v.subject || "General"} • ${v.channel || "YouTube Video"}</span>
+          </div>
+        `;
+        box.appendChild(a);
+      });
     }
 
     async function loadAutoVideos() {
       const box = document.getElementById("videos-list");
       try {
         const res = await fetch("videos.json?t=" + Date.now());
-        if (!res.ok) throw new Error("videos.json not found");
-        const videos = await res.json();
-        box.innerHTML = "";
-        if (!videos.length) {
+        if (!res.ok) throw new Error("missing");
+        ALL_VIDEOS = await res.json();
+        if (!ALL_VIDEOS.length) {
           box.innerHTML = `<div class="status-msg">Abhi koi video add nahi hai.</div>`;
           return;
         }
-        videos.forEach(v => {
-          const id = getYoutubeId(v.url);
-          const thumb = v.thumb || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
-          const a = document.createElement("a");
-          a.className = "video-item";
-          a.href = v.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.innerHTML = `
-            <div class="thumb">
-              ${thumb ? `<img src="${thumb}" alt="${v.title}" onerror="this.style.display='none'" />` : ""}
-              ${v.duration ? `<span class="duration">${v.duration}</span>` : ""}
-            </div>
-            <div class="video-info">
-              <strong>${v.title}</strong>
-              <span>${v.channel || "YouTube Video"}</span>
-            </div>
-          `;
-          box.appendChild(a);
-        });
+        renderVideoChips();
+        renderVideosList();
       } catch (err) {
-        box.innerHTML = `<div class="status-msg">Videos dikhane ke liye repo mein <strong>videos.json</strong> file banayein.</div>`;
+        box.innerHTML = `<div class="status-msg">Videos ke liye repo mein <strong>videos.json</strong> rakhein.</div>`;
       }
     }
 
@@ -367,37 +547,45 @@
       const box = document.getElementById("alerts-list");
       try {
         const res = await fetch("alerts.json?t=" + Date.now());
-        if (!res.ok) throw new Error("alerts.json not found");
+        if (!res.ok) throw new Error("missing");
         const alerts = await res.json();
         box.innerHTML = "";
         if (!alerts.length) {
-          box.innerHTML = `<div class="status-msg">Abhi koi notification nahi hai.</div>`;
+          box.innerHTML = `<div class="status-msg">Abhi koi alert nahi hai.</div>`;
           return;
         }
         alerts.forEach(a => {
           const div = document.createElement("div");
-          div.className = "alert-item";
+          div.className = "item-box";
           div.innerHTML = `
             <strong>${a.title}</strong>
             <span>${a.detail || ""}</span>
-            ${a.url ? `<a class="alert-link" href="${a.url}" target="_blank" rel="noopener">Official Link Kholein →</a>` : ""}
+            ${a.url ? `<a class="item-link" href="${a.url}" target="_blank" rel="noopener">Official Link Kholein →</a>` : ""}
           `;
           box.appendChild(div);
         });
       } catch (err) {
-        box.innerHTML = `<div class="status-msg">Alerts dikhane ke liye repo mein <strong>alerts.json</strong> file banayein.</div>`;
+        box.innerHTML = `<div class="status-msg">Alerts ke liye repo mein <strong>alerts.json</strong> rakhein.</div>`;
       }
     }
 
-    function openView(id) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    const FALLBACK_GUIDANCE = [
+      {
+        category: "Roadmap",
+        title: "Chapter-wise Revision Plan",
+        detail: "Apne roadmap updates repo mein guidance.json file bana kar add karein."
+      },
+      {
+        category: "Imp Questions",
+        title: "Board Important Questions Bank",
+        detail: "Subject-wise high-weightage questions yahan show honge."
+      },
+      {
+        category: "After 12th",
+        title: "12th ke baad kya karein?",
+        detail: "B.Tech, B.Sc, CUET, Polytechnic, Govt exams aur skill tracks ki list yahan aayegi."
+      }
+    ];
 
-    loadAutoPdfs();
-    loadAutoVideos();
-    loadAutoAlerts();
-  </script>
-</body>
-</html>
+    let ALL_GUIDANCE = [];
+    let
