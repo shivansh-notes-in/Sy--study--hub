@@ -1,0 +1,66 @@
+!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Board & Hindi Medium Hub</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header { padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); margin-bottom: 16px; }
+    header h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    header p { color: #cbd5e1; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .tag { display: inline-block; font-size: 0.75rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 12px; }
+    .btn { display: inline-block; text-decoration: none; background: var(--accent); color: #06101f; font-weight: 700; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; }
+    footer { margin-top: 18px; font-size: 0.8rem; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>UP Board & Hindi Medium Hub</h1>
+      <p>Class 10 & 12 ke short notes, Hindi video links, aur entrance exam alerts — ek jagah.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag">// CLASS 10 & 12</span>
+        <h2>Written + Short Notes</h2>
+        <p>Chapter-wise formulas, diagrams, aur last-minute revision sheets (apne links yahan jodein).</p>
+        <a class="btn" href="#notes">Notes Dekhein</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">// VIDEO GUIDES</span>
+        <h2>Hindi Concept Videos</h2>
+        <p>Tough topics ke liye trusted Hindi lectures aur one-shot revision playlists.</p>
+        <a class="btn" href="#videos">Videos Kholein</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">// EXAMS & COUNSELING</span>
+        <h2>Entrance Notifications</h2>
+        <p>JEE, CUET, NEET, Polytechnic aur state counseling updates — official site se verify karein.</p>
+        <a class="btn" href="#exams">Alerts Check Karein</a>
+      </article>
+    </section>
+
+    <footer>
+      Note: Sabhi exam dates aur forms official portals par zaroor verify karein.
+    </footer>
+  </div>
+</body>
+</html>
