@@ -15,3 +15,21 @@
     "detail": "Apni interest aur eligibility ke hisaab se track chunein."
   }
 ]
+
+[
+  {
+    "category": "Roadmap",
+    "title": "Chapter-wise Revision Roadmap",
+    "detail": "Pehle high-weightage chapters ke short notes + formulas revise karo, phir last 5 saal ke PYQs lagao."
+  },
+  {
+    "category": "Imp Questions",
+    "title": "Board Important Questions Checklist",
+    "detail": "Physics derivations, Chemistry named reactions & numericals, Maths theorems, aur Hindi/English long answers alag mark karo."
+  },
+  {
+    "category": "After 12th",
+    "title": "12th ke baad kya karein?",
+    "detail": "Tech/Engineering: JEE, CUET, B.Tech (CSE/AI-ML), Polytechnic. Science/Other: B.Sc, NEET, Govt exams + skills."
+  }
+]
