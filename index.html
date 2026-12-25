@@ -1,29 +1,226 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Board & Hindi Medium Hub</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 48px; }
+    header, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    .tag { display: inline-block; color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+    h2 { font-size: 1.3rem; margin-bottom: 6px; }
+    p { color: var(--muted); margin-bottom: 14px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #061220;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .panel {
+      display: none;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    select, input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1020;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+    iframe {
+      width: 100%;
+      height: 540px;
+      border: 0;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+    .item {
+      background: #0b1020;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .item strong { display: block; color: var(--text); margin-bottom: 4px; }
+    .item span { color: var(--muted); font-size: 0.92rem; }
+    .fallback { margin-top: 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
       <h1>UP Board & Hindi Medium Hub</h1>
       <p>Class 10 & 12 ke short notes, Hindi video links, aur entrance exam alerts — ek jagah.</p>
     </header>
 
     <section>
-      <article class="card">
+      <article class="card" id="notes">
         <span class="tag">// CLASS 10 & 12</span>
         <h2>Written + Short Notes</h2>
         <p>Chapter-wise formulas, diagrams, aur last-minute revision sheets.</p>
-        <a class="btn" href="https://www.upmsp.edu.in/Downloads/Syllabus/Class12/102-General-Hindi-Class-12.pdf" target="_blank" rel="noopener">Notes Dekhein</a>
+        <button class="btn" type="button" onclick="toggleSection('notes-panel', loadSelectedPdf)">Notes Dekhein</button>
+
+        <div id="notes-panel" class="panel">
+          <div class="controls">
+            <select id="pdf-select" onchange="loadSelectedPdf()"></select>
+            <a id="open-tab" class="btn" href="#" target="_blank" rel="noopener">Naye Tab Mein Kholen</a>
+          </div>
+          <iframe id="pdf-frame" src="" title="Syllabus PDF Viewer"></iframe>
+          <p class="fallback">Phone mein andar blank dikhe to upar <strong>Naye Tab Mein Kholen</strong> dabao.</p>
+        </div>
       </article>
 
       <article class="card" id="videos">
         <span class="tag">// VIDEO GUIDES</span>
         <h2>Hindi Concept Videos</h2>
         <p>Tough topics ke liye trusted Hindi lectures aur one-shot revision playlists.</p>
-        <a class="btn" href="#videos">Videos Kholein</a>
+        <button class="btn" type="button" onclick="toggleSection('videos-panel', renderVideos)">Videos Kholein</button>
+
+        <div id="videos-panel" class="panel">
+          <div class="controls">
+            <select id="video-select" onchange="loadSelectedVideo()"></select>
+          </div>
+          <iframe id="video-frame" src="" title="Hindi Concept Video" allowfullscreen></iframe>
+        </div>
       </article>
 
-      <article class="card" id="exams">
+      <article class="card" id="alerts">
         <span class="tag">// EXAMS & COUNSELING</span>
         <h2>Entrance Notifications</h2>
         <p>JEE, CUET, NEET, Polytechnic aur state counseling updates ek jagah.</p>
-        <a class="btn" href="#exams">Alerts Check Karein</a>
+        <button class="btn" type="button" onclick="toggleSection('alerts-panel', renderAlerts)">Alerts Check Karein</button>
+
+        <div id="alerts-panel" class="panel">
+          <div id="alerts-list" class="list"></div>
+        </div>
       </article>
     </section>
   </main>
+
+  <script>
+    // 1) NOTES / SYLLABUS PDFs (repo mein jo upload hain unhi ke exact naam)
+    const PDFS = [
+      { label: "General Hindi (Class 12)", file: "102-General-Hindi-Class-12.pdf" },
+      { label: "English (Class 12)", file: "117-English-Class-12.pdf" },
+      { label: "Maths (Class 12)", file: "131-Maths-Class-12.pdf" },
+      { label: "Physics (Class 12)", file: "151-Physics-Class-12 (1).pdf" },
+      { label: "Chemistry (Class 12)", file: "152-Chemistry-Class-12.pdf" },
+      { label: "Biology (Class 12)", file: "153-Biology-Class-12.pdf" }
+    ];
+
+    // 2) VIDEOS (yahan apni YouTube embed links add karte jao)
+    const VIDEOS = [
+      { label: "Class 12 Physics One Shot (Sample)", embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+      { label: "Class 12 Chemistry Revision (Sample)", embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
+    ];
+
+    // 3) ENTRANCE ALERTS (yahan naye alerts ki bas ek line joro)
+    const ALERTS = [
+      { title: "UP Board Syllabus 2026-27", detail: "Subject-wise PDFs Notes section mein upload kar diye gaye hain." },
+      { title: "JEECUP / Polytechnic & Counseling", detail: "Official dates aate hi yahan update kar diye jayenge." },
+      { title: "JEE / CUET / NEET Updates", detail: "Form, admit card aur counseling notices yahan milenge." }
+    ];
+
+    const pdfSelect = document.getElementById("pdf-select");
+    const pdfFrame = document.getElementById("pdf-frame");
+    const openTab = document.getElementById("open-tab");
+
+    PDFS.forEach((item, i) => {
+      const opt = document.createElement("option");
+      opt.value = item.file;
+      opt.textContent = item.label;
+      if (i === 0) opt.selected = true;
+      pdfSelect.appendChild(opt);
+    });
+
+    function loadSelectedPdf() {
+      const encoded = encodeURIComponent(pdfSelect.value);
+      pdfFrame.src = encoded;
+      openTab.href = encoded;
+    }
+
+    const videoSelect = document.getElementById("video-select");
+    const videoFrame = document.getElementById("video-frame");
+    let videosReady = false;
+
+    function renderVideos() {
+      if (videosReady) return;
+      VIDEOS.forEach((v, i) => {
+        const opt = document.createElement("option");
+        opt.value = v.embedUrl;
+        opt.textContent = v.label;
+        if (i === 0) opt.selected = true;
+        videoSelect.appendChild(opt);
+      });
+      videosReady = true;
+      loadSelectedVideo();
+    }
+
+    function loadSelectedVideo() {
+      videoFrame.src = videoSelect.value;
+    }
+
+    let alertsReady = false;
+    function renderAlerts() {
+      if (alertsReady) return;
+      const box = document.getElementById("alerts-list");
+      ALERTS.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `<strong>${a.title}</strong><span>${a.detail}</span>`;
+        box.appendChild(div);
+      });
+      alertsReady = true;
+    }
+
+    function toggleSection(id, onOpen) {
+      const el = document.getElementById(id);
+      const opening = el.style.display !== "block";
+      el.style.display = opening ? "block" : "none";
+      if (opening && typeof onOpen === "function") onOpen();
+    }
+  </script>
 </body>
 </html>
