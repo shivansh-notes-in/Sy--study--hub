@@ -8,9 +8,11 @@
     :root {
       --bg: #0b1020;
       --card: #131b31;
+      --item-bg: #0d1428;
       --text: #eef2ff;
       --muted: #a5b4fc;
       --accent: #38bdf8;
+      --pdf: #ef4444;
       --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,10 +30,22 @@
       padding: 18px;
       margin-bottom: 16px;
     }
-    h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    h1 { font-size: 1.7rem; margin-bottom: 8px; }
     .tag { display: inline-block; color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+    .author-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
     h2 { font-size: 1.3rem; margin-bottom: 6px; }
     p { color: var(--muted); margin-bottom: 14px; }
+    header p { margin-bottom: 10px; }
     .btn {
       display: inline-block;
       background: var(--accent);
@@ -44,183 +58,346 @@
       font-size: 1rem;
       text-decoration: none;
     }
-    .panel {
-      display: none;
-      margin-top: 16px;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    select, input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 12px;
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Google Drive style list for Notes */
+    .file-list { display: grid; gap: 10px; }
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--item-bg);
       border: 1px solid var(--border);
-      background: #0b1020;
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-    iframe {
-      width: 100%;
-      height: 540px;
-      border: 0;
-      border-radius: 10px;
-      background: #fff;
-    }
-    .list {
-      display: grid;
-      gap: 10px;
-    }
-    .item {
-      background: #0b1020;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
     }
-    .item strong { display: block; color: var(--text); margin-bottom: 4px; }
-    .item span { color: var(--muted); font-size: 0.92rem; }
-    .fallback { margin-top: 10px; font-size: 0.9rem; }
+    .file-item:active { border-color: var(--accent); }
+    .pdf-badge {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--pdf);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .file-info strong { display: block; font-size: 1rem; margin-bottom: 2px; word-break: break-word; }
+    .file-info span { color: var(--muted); font-size: 0.85rem; }
+
+    /* YouTube style list for Videos */
+    .video-list { display: grid; gap: 12px; }
+    .video-item {
+      display: flex;
+      gap: 12px;
+      background: var(--item-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-decoration: none;
+      color: var(--text);
+      align-items: flex-start;
+    }
+    .video-item:active { border-color: var(--accent); }
+    .thumb {
+      position: relative;
+      flex-shrink: 0;
+      width: 132px;
+      height: 76px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .duration {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .video-info strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .video-info span { color: var(--muted); font-size: 0.82rem; }
+
+    /* Card list for Alerts */
+    .alert-list { display: grid; gap: 10px; }
+    .alert-item {
+      background: var(--item-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .alert-item strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 1rem; }
+    .alert-item span { color: var(--muted); font-size: 0.92rem; display: block; }
+    .alert-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .status-msg { color: var(--muted); font-size: 0.92rem; padding: 8px 2px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--text); }
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header>
-      <h1>UP Board & Hindi Medium Hub</h1>
-      <p>Class 10 & 12 ke short notes, Hindi video links, aur entrance exam alerts — ek jagah.</p>
-    </header>
+    <!-- HOME PAGE -->
+    <section id="home-view" class="view active">
+      <header>
+        <h1>UP Board & Hindi Medium Hub</h1>
+        <p>Class 10 & 12 ke short notes, Hindi video links, aur entrance exam alerts — ek jagah.</p>
+        <span class="author-badge">By Shivansh Yadav</span>
+      </header>
 
-    <section>
-      <article class="card" id="notes">
+      <article class="card">
         <span class="tag">// CLASS 10 & 12</span>
         <h2>Written + Short Notes</h2>
         <p>Chapter-wise formulas, diagrams, aur last-minute revision sheets.</p>
-        <button class="btn" type="button" onclick="toggleSection('notes-panel', loadSelectedPdf)">Notes Dekhein</button>
-
-        <div id="notes-panel" class="panel">
-          <div class="controls">
-            <select id="pdf-select" onchange="loadSelectedPdf()"></select>
-            <a id="open-tab" class="btn" href="#" target="_blank" rel="noopener">Naye Tab Mein Kholen</a>
-          </div>
-          <iframe id="pdf-frame" src="" title="Syllabus PDF Viewer"></iframe>
-          <p class="fallback">Phone mein andar blank dikhe to upar <strong>Naye Tab Mein Kholen</strong> dabao.</p>
-        </div>
+        <button class="btn" type="button" onclick="openView('notes-view')">Notes Dekhein</button>
       </article>
 
-      <article class="card" id="videos">
+      <article class="card">
         <span class="tag">// VIDEO GUIDES</span>
         <h2>Hindi Concept Videos</h2>
         <p>Tough topics ke liye trusted Hindi lectures aur one-shot revision playlists.</p>
-        <button class="btn" type="button" onclick="toggleSection('videos-panel', renderVideos)">Videos Kholein</button>
-
-        <div id="videos-panel" class="panel">
-          <div class="controls">
-            <select id="video-select" onchange="loadSelectedVideo()"></select>
-          </div>
-          <iframe id="video-frame" src="" title="Hindi Concept Video" allowfullscreen></iframe>
-        </div>
+        <button class="btn" type="button" onclick="openView('videos-view')">Videos Kholein</button>
       </article>
 
-      <article class="card" id="alerts">
+      <article class="card">
         <span class="tag">// EXAMS & COUNSELING</span>
         <h2>Entrance Notifications</h2>
-        <p>JEE, CUET, NEET, Polytechnic aur state counseling updates ek jagah.</p>
-        <button class="btn" type="button" onclick="toggleSection('alerts-panel', renderAlerts)">Alerts Check Karein</button>
-
-        <div id="alerts-panel" class="panel">
-          <div id="alerts-list" class="list"></div>
-        </div>
+        <p>JEE, CUET, NEET, Polytechnic aur govt job updates ek jagah.</p>
+        <button class="btn" type="button" onclick="openView('alerts-view')">Alerts Check Karein</button>
       </article>
     </section>
+
+    <!-- NOTES PAGE (Auto-loads all PDFs from GitHub repo) -->
+    <section id="notes-view" class="view">
+      <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
+      <div class="card">
+        <span class="tag">// CLASS 10 & 12</span>
+        <h2>Written + Short Notes</h2>
+        <p>Jo PDF dekhni ho us par tap karein. Nayi PDF upload karte hi yahan apne aap aa jayegi.</p>
+        <div id="notes-list" class="file-list">
+          <div class="status-msg">PDFs load ho rahi hain...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS PAGE (Auto-loads from videos.json) -->
+    <section id="videos-view" class="view">
+      <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
+      <div class="card">
+        <span class="tag">// VIDEO GUIDES</span>
+        <h2>Hindi Concept Videos</h2>
+        <p>Kisi bhi video par tap karke dekhein.</p>
+        <div id="videos-list" class="video-list">
+          <div class="status-msg">Videos load ho rahi hain...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS PAGE (Auto-loads from alerts.json) -->
+    <section id="alerts-view" class="view">
+      <button class="back-btn" type="button" onclick="openView('home-view')">← Wapas Home</button>
+      <div class="card">
+        <span class="tag">// EXAMS & COUNSELING</span>
+        <h2>Entrance Notifications</h2>
+        <p>JEE, CUET, NEET, Polytechnic aur govt job updates.</p>
+        <div id="alerts-list" class="alert-list">
+          <div class="status-msg">Alerts load ho rahe hain...</div>
+        </div>
+        <p class="disclaimer">Sirf jaankari ke liye — final date aur form official website par zaroor check karein.</p>
+      </div>
+    </section>
+
+    <footer>
+      Created & maintained by <strong>Shivansh Yadav</strong>
+    </footer>
   </main>
 
   <script>
-    // 1) NOTES / SYLLABUS PDFs (repo mein jo upload hain unhi ke exact naam)
-    const PDFS = [
-      { label: "General Hindi (Class 12)", file: "102-General-Hindi-Class-12.pdf" },
-      { label: "English (Class 12)", file: "117-English-Class-12.pdf" },
-      { label: "Maths (Class 12)", file: "131-Maths-Class-12.pdf" },
-      { label: "Physics (Class 12)", file: "151-Physics-Class-12 (1).pdf" },
-      { label: "Chemistry (Class 12)", file: "152-Chemistry-Class-12.pdf" },
-      { label: "Biology (Class 12)", file: "153-Biology-Class-12.pdf" }
+    const GITHUB_USER = "shivansh-notes-in";
+    const GITHUB_REPO = "Sy--study--hub";
+    const BRANCH = "main";
+
+    const FALLBACK_PDFS = [
+      "102-General-Hindi-Class-12.pdf",
+      "117-English-Class-12.pdf",
+      "131-Maths-Class-12.pdf",
+      "151-Physics-Class-12 (1).pdf",
+      "152-Chemistry-Class-12.pdf",
+      "153-Biology-Class-12.pdf"
     ];
 
-    // 2) VIDEOS (yahan apni YouTube embed links add karte jao)
-    const VIDEOS = [
-      { label: "Class 12 Physics One Shot (Sample)", embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
-      { label: "Class 12 Chemistry Revision (Sample)", embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" }
-    ];
-
-    // 3) ENTRANCE ALERTS (yahan naye alerts ki bas ek line joro)
-    const ALERTS = [
-      { title: "UP Board Syllabus 2026-27", detail: "Subject-wise PDFs Notes section mein upload kar diye gaye hain." },
-      { title: "JEECUP / Polytechnic & Counseling", detail: "Official dates aate hi yahan update kar diye jayenge." },
-      { title: "JEE / CUET / NEET Updates", detail: "Form, admit card aur counseling notices yahan milenge." }
-    ];
-
-    const pdfSelect = document.getElementById("pdf-select");
-    const pdfFrame = document.getElementById("pdf-frame");
-    const openTab = document.getElementById("open-tab");
-
-    PDFS.forEach((item, i) => {
-      const opt = document.createElement("option");
-      opt.value = item.file;
-      opt.textContent = item.label;
-      if (i === 0) opt.selected = true;
-      pdfSelect.appendChild(opt);
-    });
-
-    function loadSelectedPdf() {
-      const encoded = encodeURIComponent(pdfSelect.value);
-      pdfFrame.src = encoded;
-      openTab.href = encoded;
+    function formatPdfTitle(filename) {
+      return filename.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim();
     }
 
-    const videoSelect = document.getElementById("video-select");
-    const videoFrame = document.getElementById("video-frame");
-    let videosReady = false;
-
-    function renderVideos() {
-      if (videosReady) return;
-      VIDEOS.forEach((v, i) => {
-        const opt = document.createElement("option");
-        opt.value = v.embedUrl;
-        opt.textContent = v.label;
-        if (i === 0) opt.selected = true;
-        videoSelect.appendChild(opt);
+    function renderPdfItems(files) {
+      const notesBox = document.getElementById("notes-list");
+      notesBox.innerHTML = "";
+      if (!files.length) {
+        notesBox.innerHTML = `<div class="status-msg">Abhi koi PDF upload nahi hai.</div>`;
+        return;
+      }
+      files.sort((a, b) => a.localeCompare(b));
+      files.forEach(file => {
+        const a = document.createElement("a");
+        a.className = "file-item";
+        a.href = encodeURIComponent(file);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `
+          <div class="pdf-badge">PDF</div>
+          <div class="file-info">
+            <strong>${formatPdfTitle(file)}</strong>
+            <span>PDF Document • UP Board</span>
+          </div>
+        `;
+        notesBox.appendChild(a);
       });
-      videosReady = true;
-      loadSelectedVideo();
     }
 
-    function loadSelectedVideo() {
-      videoFrame.src = videoSelect.value;
+    async function loadAutoPdfs() {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents?ref=${BRANCH}`;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("API limit");
+        const data = await res.json();
+        const pdfFiles = data
+          .filter(item => item.type === "file" && item.name.toLowerCase().endsWith(".pdf"))
+          .map(item => item.name);
+        renderPdfItems(pdfFiles);
+      } catch (err) {
+        renderPdfItems(FALLBACK_PDFS);
+      }
     }
 
-    let alertsReady = false;
-    function renderAlerts() {
-      if (alertsReady) return;
+    // YouTube URL se automatic Video ID nikalna (taaki thumbnail apne aap ban jaye)
+    function getYoutubeId(url) {
+      if (!url) return "";
+      const match = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : "";
+    }
+
+    async function loadAutoVideos() {
+      const box = document.getElementById("videos-list");
+      try {
+        const res = await fetch("videos.json?t=" + Date.now());
+        if (!res.ok) throw new Error("videos.json not found");
+        const videos = await res.json();
+        box.innerHTML = "";
+        if (!videos.length) {
+          box.innerHTML = `<div class="status-msg">Abhi koi video add nahi hai.</div>`;
+          return;
+        }
+        videos.forEach(v => {
+          const id = getYoutubeId(v.url);
+          const thumb = v.thumb || (id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "");
+          const a = document.createElement("a");
+          a.className = "video-item";
+          a.href = v.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML = `
+            <div class="thumb">
+              ${thumb ? `<img src="${thumb}" alt="${v.title}" onerror="this.style.display='none'" />` : ""}
+              ${v.duration ? `<span class="duration">${v.duration}</span>` : ""}
+            </div>
+            <div class="video-info">
+              <strong>${v.title}</strong>
+              <span>${v.channel || "YouTube Video"}</span>
+            </div>
+          `;
+          box.appendChild(a);
+        });
+      } catch (err) {
+        box.innerHTML = `<div class="status-msg">Videos dikhane ke liye repo mein <strong>videos.json</strong> file banayein.</div>`;
+      }
+    }
+
+    async function loadAutoAlerts() {
       const box = document.getElementById("alerts-list");
-      ALERTS.forEach(a => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `<strong>${a.title}</strong><span>${a.detail}</span>`;
-        box.appendChild(div);
-      });
-      alertsReady = true;
+      try {
+        const res = await fetch("alerts.json?t=" + Date.now());
+        if (!res.ok) throw new Error("alerts.json not found");
+        const alerts = await res.json();
+        box.innerHTML = "";
+        if (!alerts.length) {
+          box.innerHTML = `<div class="status-msg">Abhi koi notification nahi hai.</div>`;
+          return;
+        }
+        alerts.forEach(a => {
+          const div = document.createElement("div");
+          div.className = "alert-item";
+          div.innerHTML = `
+            <strong>${a.title}</strong>
+            <span>${a.detail || ""}</span>
+            ${a.url ? `<a class="alert-link" href="${a.url}" target="_blank" rel="noopener">Official Link Kholein →</a>` : ""}
+          `;
+          box.appendChild(div);
+        });
+      } catch (err) {
+        box.innerHTML = `<div class="status-msg">Alerts dikhane ke liye repo mein <strong>alerts.json</strong> file banayein.</div>`;
+      }
     }
 
-    function toggleSection(id, onOpen) {
-      const el = document.getElementById(id);
-      const opening = el.style.display !== "block";
-      el.style.display = opening ? "block" : "none";
-      if (opening && typeof onOpen === "function") onOpen();
+    function openView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    loadAutoPdfs();
+    loadAutoVideos();
+    loadAutoAlerts();
   </script>
 </body>
 </html>
